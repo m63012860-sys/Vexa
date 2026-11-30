@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vexa | Software & Digital Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            vexa: {
+              yellow: '#FACC15',
+              yellowHover: '#EAB308',
+              darkGray: '#18181B',
+              midGray: '#27272A',
+              lightGray: '#F4F4F5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', 'Cairo', sans-serif; }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-zinc-950/90 backdrop-blur border-b border-zinc-200 dark:border-zinc-800 px-4 lg:px-10 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Logo (Gray & Yellow Emblem Style) -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border-2 border-yellow-400 bg-zinc-900 dark:bg-zinc-800 flex items-center justify-center shadow-sm">
+          <span class="text-yellow-400 font-extrabold text-xl tracking-tighter">V</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-extrabold text-xl tracking-wider text-zinc-900 dark:text-white leading-none">VEXA</span>
+          <span class="text-[10px] tracking-[0.2em] text-zinc-500 dark:text-zinc-400 uppercase mt-0.5">Software Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+        <li><a href="#home" class="hover:text-yellow-500 transition" data-en="Home" data-ar="الرئيسية">Home</a></li>
+        <li><a href="#services" class="hover:text-yellow-500 transition" data-en="Services" data-ar="خدماتنا">Services</a></li>
+        <li><a href="#portfolio" class="hover:text-yellow-500 transition" data-en="Portfolio" data-ar="أعمالنا">Portfolio</a></li>
+        <li><a href="#how-we-work" class="hover:text-yellow-500 transition" data-en="How We Work" data-ar="كيف نعمل">How We Work</a></li>
+        <li><a href="#about" class="hover:text-yellow-500 transition" data-en="About Us" data-ar="من نحن">About Us</a></li>
+        <li><a href="#contact" class="hover:text-yellow-500 transition" data-en="Contact Us" data-ar="تواصل معنا">Contact Us</a></li>
+      </ul>
+
+      <!-- Action Icons -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button id="themeToggle" aria-label="Toggle theme" class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-yellow-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+          </svg>
+        </button>
+
+        <!-- Language Toggle -->
+        <button id="langToggle" class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition">
+          العربية
+        </button>
+
+        <!-- Start Project CTA -->
+        <a href="#contact" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-yellow-400 hover:bg-yellow-500 text-zinc-950 font-bold text-sm transition shadow-sm" data-en="Start Project" data-ar="ابدأ مشروعك">
+          Start Project
+        </a>
+      </div>
+    </div>
+  </nav>
+
+ <!-- Hero Section -->
+  <section id="home" class="py-16 lg:py-24 px-4 lg:px-10 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-200/70 dark:bg-zinc-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+          <span data-en="24/7 Support • Free Consultation" data-ar="دعم فني 24/7 • استشارة مجانية">24/7 Support • Free Consultation</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          <span data-en="We Build Smart" data-ar="نبني حلولاً">We Build Smart</span>
+          <span class="text-yellow-500 dark:text-yellow-400 block" data-en="Websites, Apps & Systems" data-ar="برمجية ومواقع متكاملة">Websites, Apps & Systems</span>
+        </h1>
+
+        <p class="text-zinc-600 dark:text-zinc-400 text-lg max-w-xl leading-relaxed" data-en="Vexa crafts modern websites, high-converting online stores, custom business systems, and AI-powered tools built to scale your business." data-ar="فيكسا تصمم وتطور مواقع الويب العصرية، المتاجر الإلكترونية، أنظمة إدارة الأعمال، وحلول الذكاء الاصطناعي لمساعدة مشروعك على النمو.">
+          Vexa crafts modern websites, high-converting online stores, custom business systems, and AI-powered tools built to scale your business.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#contact" class="px-6 py-3.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-zinc-950 font-bold text-sm transition shadow-md" data-en="Start Your Project" data-ar="ابدأ مشروعك الآن">
+            Start Your Project
+          </a>
+          <a href="#portfolio" class="px-6 py-3.5 rounded-xl bg-zinc-900 dark:bg-zinc-800 hover:bg-zinc-800 dark:hover:bg-zinc-700 text-white font-semibold text-sm transition" data-en="View Portfolio" data-ar="تصفح أعمالنا">
+            View Portfolio
+          </a>
+        </div>
+      </div>     
+      <!-- Interactive Dashboard / Code Preview Card -->
+      <div class="bg-zinc-900 text-zinc-100 rounded-2xl p-6 shadow-2xl border border-zinc-800">
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-zinc-800">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-zinc-600"></span>
+            <span class="w-3 h-3 rounded-full bg-zinc-500"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+          </div>
+          <span class="text-xs text-zinc-400 font-mono">vexa-core-system.ts</span>
+        </div>
+        <div class="space-y-4">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-zinc-800/80 p-4 rounded-xl border border-zinc-700/50">
+              <p class="text-xs text-zinc-400" data-en="Uptime" data-ar="الاستقرار">Uptime</p>
+              <p class="text-xl font-bold text-yellow-400 mt-1">99.9%</p>
+            </div>
+            <div class="bg-zinc-800/80 p-4 rounded-xl border border-zinc-700/50">
+              <p class="text-xs text-zinc-400" data-en="Performance" data-ar="الأداء">Performance</p>
+              <p class="text-xl font-bold text-white mt-1">100/100</p>
+            </div>
+            <div class="bg-zinc-800/80 p-4 rounded-xl border border-zinc-700/50">
+              <p class="text-xs text-zinc-400" data-en="Security" data-ar="الأمان">Security</p>
+              <p class="text-xl font-bold text-yellow-400 mt-1">SSL / API</p>
+            </div>
+          </div>
+          <div class="bg-zinc-950 p-4 rounded-xl font-mono text-xs text-zinc-300 space-y-1.5 border border-zinc-800">
+            <p><span class="text-yellow-400">const</span> project = <span class="text-zinc-400">await</span> Vexa.build({</p>
+            <p class="pl-4">ui: <span class="text-yellow-300">'Modern & Responsive'</span>,</p>
+            <p class="pl-4">backend: <span class="text-yellow-300">'Scalable Architecture'</span>,</p>
+            <p class="pl-4">support: <span class="text-yellow-300">'24/7 Post-Launch'</span></p>
+            <p>});</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-16 bg-zinc-100 dark:bg-zinc-900/60 px-4 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl sm:text-4xl font-extrabold" data-en="Our Services" data-ar="خدماتنا البرمجية">Our Services</h2>
+        <p class="text-zinc-600 dark:text-zinc-400 mt-3" data-en="Complete software development tailored to your workflow and customers." data-ar="حلول تقنية متكاملة مصممة خصيصًا لتناسب طبيعة عملك وعملائك.">
+          Complete software development tailored to your workflow and customers.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition">
+          <div class="w-12 h-12 rounded-xl bg-yellow-400/15 text-yellow-500 flex items-center justify-center font-bold text-xl mb-4">01</div>
+          <h3 class="text-xl font-bold mb-2" data-en="Websites & Landing Pages" data-ar="المواقع التعريفية والمنصات">Websites & Landing Pages</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400" data-en="Fast, SEO-ready corporate websites and portfolios designed to convert visitors into clients." data-ar="مواقع سريعة ومتوافقة مع محركات البحث لعرض خدماتك وهويتك بأعلى احترافية.">
+            Fast, SEO-ready corporate websites and portfolios designed to convert visitors into clients.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition">
+          <div class="w-12 h-12 rounded-xl bg-yellow-400/15 text-yellow-500 flex items-center justify-center font-bold text-xl mb-4">02</div>
+          <h3 class="text-xl font-bold mb-2" data-en="E-Commerce Stores" data-ar="المتاجر الإلكترونية">E-Commerce Stores</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400" data-en="Full online stores with variant pricing, inventory tracking, and online payment gateways." data-ar="متاجر متكاملة تدعم تعدد المقاسات والأسعار، إدارة المخزون، وبوابات الدفع الإلكتروني.">
+            Full online stores with variant pricing, inventory tracking, and online payment gateways.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition">
+          <div class="w-12 h-12 rounded-xl bg-yellow-400/15 text-yellow-500 flex items-center justify-center font-bold text-xl mb-4">03</div>
+          <h3 class="text-xl font-bold mb-2" data-en="Business Systems & Dashboards" data-ar="أنظمة الإدارة ولوحات التحكم">Business Systems & Dashboards</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400" data-en="Custom ERP, POS, clinic, and restaurant management dashboards built around your daily operations." data-ar="أنظمة مخصصة لإدارة الفروع، المبيعات، العيادات، والمخازن بتقارير دقيقة.">
+            Custom ERP, POS, clinic, and restaurant management dashboards built around your daily operations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-16 px-4 lg:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold" data-en="Selected Work" data-ar="أحدث أعمالنا">Selected Work</h2>
+        <p class="text-zinc-600 dark:text-zinc-400 mt-2" data-en="Real digital products built and launched for our clients." data-ar="نماذج حقيقية لمواقع وأنظمة تم تنفيذها وإطلاقها لعملائنا.">
+          Real digital products built and launched for our clients.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a
+        href="https://m63012860-sys.github.io/just-a-girl/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition flex flex-col justify-between shadow-sm"
+      >
+        <div class="h-44 bg-zinc-800 flex flex-col items-center justify-center border-b border-zinc-700 px-4 text-center">
+          <span class="text-yellow-400 font-bold text-lg tracking-wider group-hover:scale-105 transition">JUST A GIRL</span>
+          <span class="text-xs text-zinc-400 mt-1" data-en="Clothing & Fashion Store" data-ar="متجر أزياء وملابس">Clothing &amp; Fashion Store</span>
+        </div>
+        <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded bg-yellow-400/20 text-yellow-600 dark:text-yellow-400" data-en="Clothing Store" data-ar="متجر ملابس">Clothing Store</span>
+            <h3 class="text-xl font-bold group-hover:text-yellow-500 transition" data-en="Just a Girl — Clothing Store" data-ar="متجر Just a Girl للملابس">Just a Girl — Clothing Store</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400" data-en="Responsive online clothing store built for browsing collections, categories, and fashion pieces smoothly." data-ar="متجر ملابس إلكتروني متجاوب لعرض التشكيلات والأقسام وتجربة تسوق سلسة.">
+              Responsive online clothing store built for browsing collections, categories, and fashion pieces smoothly.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs font-bold text-yellow-600 dark:text-yellow-400">
+            <span data-en="Visit Store" data-ar="زيارة المتجر">Visit Store</span>
+            <span>↗</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- How We Work Section (6 Steps) -->
+<section id="how-we-work" class="py-16 lg:py-24 px-4 lg:px-10 bg-zinc-100 dark:bg-zinc-900/60 border-y border-zinc-200 dark:border-zinc-800">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-zinc-900 text-yellow-400 dark:bg-zinc-800 border border-zinc-800 dark:border-zinc-700 mb-3" data-en="Process" data-ar="آلية العمل">
+        Process
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white" data-en="How We Work" data-ar="كيف نعمل؟">
+        How We Work
+      </h2>
+      <p class="text-zinc-600 dark:text-zinc-400 mt-3 text-sm sm:text-base" data-en="Clear, structured steps from your first message to launch and ongoing support." data-ar="خطوات واضحة ومنظمة من أول تواصل وحتى الإطلاق والدعم المستمر.">
+        Clear, structured steps from your first message to launch and ongoing support.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      <!-- Step 1 -->
+      <div class="flex items-start sm:items-center gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm">
+        <span class="w-10 h-10 rounded-full bg-yellow-400 text-zinc-950 font-extrabold text-base flex items-center justify-center shrink-0">1</span>
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white" data-en="Free Consultation" data-ar="ستشارة مجانية">
+            Free Consultation
+          </h3>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="Tell us what you need by phone, WhatsApp, or the contact form." data-ar="احكِ لنا ما تحتاجه عبر الهاتف أو واتساب أو نموذج التواصل.">
+            Tell us what you need by phone, WhatsApp, or the contact form.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="flex items-start sm:items-center gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm">
+        <span class="w-10 h-10 rounded-full bg-yellow-400 text-zinc-950 font-extrabold text-base flex items-center justify-center shrink-0">2</span>
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white" data-en="Clear Quote" data-ar="عرض سعر واضح">
+            Clear Quote
+          </h3>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="We agree on scope, timeline, and price before any work begins." data-ar="نتفق على نطاق العمل والمدة والسعر قبل بدء أي عمل.">
+            We agree on scope, timeline, and price before any work begins.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="flex items-start sm:items-center gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm">
+        <span class="w-10 h-10 rounded-full bg-yellow-400 text-zinc-950 font-extrabold text-base flex items-center justify-center shrink-0">3</span>
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white" data-en="25% Deposit" data-ar="مقدم ٢٥٪">
+            25% Deposit
+          </h3>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="Work starts as soon as a 25% deposit is paid." data-ar="يبدأ العمل بمجرد دفع مقدم ٢٥٪.">
+            Work starts as soon as a 25% deposit is paid.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="flex items-start sm:items-center gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm">
+        <span class="w-10 h-10 rounded-full bg-yellow-400 text-zinc-950 font-extrabold text-base flex items-center justify-center shrink-0">4</span>
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white" data-en="Execution & Review" data-ar="التنفيذ والمراجعة">
+            Execution &amp; Review
+          </h3>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="We keep you updated during development and apply your feedback continuously." data-ar="نبقيك على اطلاع أثناء التنفيذ وننفذ ملاحظاتك أولًا بأول.">
+            We keep you updated during development and apply your feedback continuously.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="flex items-start sm:items-center gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm">
+        <span class="w-10 h-10 rounded-full bg-yellow-400 text-zinc-950 font-extrabold text-base flex items-center justify-center shrink-0">5</span>
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white" data-en="Delivery" data-ar="التسليم">
+            Delivery
+          </h3>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="You pay the remaining balance upon project delivery." data-ar="تدفع باقي المبلغ عند تسليم المشروع.">
+            You pay the remaining balance upon project delivery.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="flex items-start sm:items-center gap-4 sm:gap-5 p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm">
+        <span class="w-10 h-10 rounded-full bg-yellow-400 text-zinc-950 font-extrabold text-base flex items-center justify-center shrink-0">6</span>
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white" data-en="Maintenance & Support" data-ar="الصيانة والدعم">
+            Maintenance &amp; Support
+          </h3>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="After delivery, you can continue with a monthly or annual hosting and maintenance plan, with 24/7 support available." data-ar="بعد التسليم، يمكنك الاستمرار بباقة شهرية أو سنوية للاستضافة والصيانة. والدعم متاح على مدار الساعة.">
+            After delivery, you can continue with a monthly or annual hosting and maintenance plan, with 24/7 support available.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- About Us -->
+      <div id="about" class="flex flex-col justify-center bg-zinc-900 text-white p-8 rounded-2xl border border-zinc-800">
+        <span class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-2" data-en="About Vexa" data-ar="عن فيكسا">About Vexa</span>
+        <h2 class="text-3xl font-extrabold mb-4" data-en="Engineering Digital Products That Perform" data-ar="نهندس منتجات رقمية تصنع الفارق">Engineering Digital Products That Perform</h2>
+        <p class="text-zinc-300 leading-relaxed mb-6" data-en="Vexa is a software development studio focused on building practical, reliable, and visually sharp web applications, stores, and custom systems for ambitious brands." data-ar="فيكسا هو استوديو برمجيات متخصص في بناء مواقع الويب، المتاجر الإلكترونية، والأنظمة المخصصة بجودة هندسية عالية وتصميم يركز على سهولة الاستخدام.">
+          Vexa is a software development studio focused on building practical, reliable, and visually sharp web applications, stores, and custom systems for ambitious brands.
+        </p>
+        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-800">
+          <div>
+            <p class="text-2xl font-extrabold text-yellow-400">100%</p>
+            <p class="text-xs text-zinc-400" data-en="Custom Code & Ownership" data-ar="كود مخصص وملكية كاملة">Custom Code & Ownership</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold text-yellow-400">24/7</p>
+            <p class="text-xs text-zinc-400" data-en="Dedicated Support" data-ar="دعم فني متواصل">Dedicated Support</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- About Section (Vexa) -->
+<section id="about" class="py-16 lg:py-24 px-4 lg:px-10 bg-zinc-100 dark:bg-zinc-900/60 border-y border-zinc-200 dark:border-zinc-800">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+    <!-- Right / Main Narrative Column (5 cols on lg) -->
+    <div class="lg:col-span-5 space-y-5">
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-zinc-900 text-yellow-400 dark:bg-zinc-800 dark:text-yellow-400 border border-zinc-800 dark:border-zinc-700" data-en="About Vexa" data-ar="عن فيكسا">
+        About Vexa
+      </span>
+
+      <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold leading-tight tracking-tight text-zinc-900 dark:text-white" data-en="A Focused Team You Can Actually Reach" data-ar="فريق مركز يسهل الوصول إليه مباشرة">
+        A Focused Team You Can Actually Reach
+      </h2>
+
+      <p class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed" data-en="Vexa was founded in 2023 by builders with over 3 years of hands-on software engineering experience. You speak directly with the people crafting your product, and every case study we showcase is live and verifiable from our portfolio." data-ar="تأسست فيكسا عام 2023 على يد فريق يمتلك أكثر من 3 سنوات من الخبرة العملية في تطوير البرمجيات. تتواصل مباشرة مع من يبنون مشروعك دون طبقات وسيطة، وكل مشروع نعرضه متاح لتجربته والاطلاع عليه بنفسك عبر معرض أعمالنا.">
+        Vexa was founded in 2023 by builders with over 3 years of hands-on software engineering experience. You speak directly with the people crafting your product, and every case study we showcase is live and verifiable from our portfolio.
+      </p>
+
+      <div class="pt-2">
+        <a href="#portfolio" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-bold text-sm border border-zinc-300 dark:border-zinc-700 hover:border-yellow-400 hover:text-yellow-500 transition shadow-sm" data-en="Explore Our Work" data-ar="استعرض أعمالنا">
+          Explore Our Work
+        </a>
+      </div>
+    </div>
+
+    <!-- 2x2 Feature Cards Grid (7 cols on lg) -->
+    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+      <!-- Card 1: Direct Support & Response Team -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm space-y-3">
+        <div class="w-10 h-10 rounded-xl bg-yellow-400/15 text-yellow-500 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-900 dark:text-white" data-en="Direct Support &amp; Fast Response" data-ar="تواصل مباشر وسريع">
+          Direct Support &amp; Fast Response
+        </h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="Direct communication through our response and technical support team in Arabic or English for fast performance." data-ar="التواصل مباشر عن طريق فريق الرد والدعم الفني بالعربية أو الإنجليزية لسرعة الأداء.">
+          Direct communication through our response and technical support team in Arabic or English for fast performance.
+        </p>
+      </div>
+
+      <!-- Card 2: 3+ Years Experience -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm space-y-3">
+        <div class="w-10 h-10 rounded-xl bg-yellow-400/15 text-yellow-500 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-900 dark:text-white" data-en="3+ Years of Practice" data-ar="+3 سنوات خبرة عملية">
+          3+ Years of Practice
+        </h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="Over three years of practical experience shipping web apps, stores, and operational tools used by real businesses." data-ar="خبرة عملية تتجاوز ثلاث سنوات في تسليم مواقع ومتاجر وأنظمة تشغيل تخدم أعمالًا حقيقية يوميًا.">
+          Over three years of practical experience shipping web apps, stores, and operational tools used by real businesses.
+        </p>
+      </div>
+
+      <!-- Card 3: Egypt, Arab World & Global Clients -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm space-y-3">
+        <div class="w-10 h-10 rounded-xl bg-yellow-400/15 text-yellow-500 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-900 dark:text-white" data-en="Egypt, Arab World & Global Clients" data-ar="في مصر والوطن العربي وعملاؤنا حول العالم">
+          Egypt, Arab World &amp; Global Clients
+        </h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="We serve clients in Egypt, across the Arab world, and around the globe, delivering bilingual solutions tailored to your audience." data-ar="نخدم عملاءنا في مصر والوطن العربي وعملاءنا حول العالم، مع تسليم ثنائي اللغة يناسب جمهورك.">
+          We serve clients in Egypt, across the Arab world, and around the globe, delivering bilingual solutions tailored to your audience.
+        </p>
+      </div>
+
+      <!-- Card 4: Verifiable Live Work -->
+      <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-yellow-400 transition shadow-sm space-y-3">
+        <div class="w-10 h-10 rounded-xl bg-yellow-400/15 text-yellow-500 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-900 dark:text-white" data-en="Real, Testable Builds" data-ar="أعمال حقيقية قابلة للفحص">
+          Real, Testable Builds
+        </h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-en="Every project listed in our portfolio links to a real working product so you can inspect quality before deciding." data-ar="كل مشروع في معرض أعمالنا مرتبط بمنتج فعلي لتختبر جودة التنفيذ وتجربة الاستخدام قبل اتخاذ قرارك.">
+          Every project listed in our portfolio links to a real working product so you can inspect quality before deciding.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- Contact Section (WhatsApp) -->
+  <section id="contact" class="py-16 px-4 lg:px-10 max-w-4xl mx-auto">
+    <div class="bg-white dark:bg-zinc-900 rounded-2xl p-8 border border-zinc-200 dark:border-zinc-800 shadow-lg">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-extrabold" data-en="Start Your Project" data-ar="ابدأ مشروعك معنا">Start Your Project</h2>
+        <p class="text-zinc-600 dark:text-zinc-400 mt-2" data-en="Tell us about your idea and we will get back to you quickly." data-ar="شاركنا تفاصيل مشروعك وسنتواصل معك في أقرب وقت.">
+          Tell us about your idea and we will get back to you quickly.
+        </p>
+      </div>
+
+      <form id="vexaWhatsappForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input type="text" id="clientName" required placeholder="Your Name / الاسم" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:border-yellow-400" />
+          <input type="text" id="clientPhone" required placeholder="Phone or WhatsApp / رقم الواتساب" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:border-yellow-400" />
+        </div>
+
+        <select id="serviceType" class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:border-yellow-400">
+          <option value="Website / موقع إلكتروني">Website / موقع إلكتروني</option>
+          <option value="Online Store / متجر إلكتروني">Online Store / متجر إلكتروني</option>
+          <option value="Business System / نظام إدارة">Business System / نظام إدارة</option>
+        </select>
+
+        <textarea id="projectDetails" rows="4" required placeholder="Project details / تفاصيل المشروع..." class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 focus:outline-none focus:border-yellow-400"></textarea>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-zinc-950 font-extrabold transition shadow-md" data-en="Send via WhatsApp" data-ar="إرسال عبر واتساب">
+          Send via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-900 text-zinc-200 py-12 px-4 lg:px-10 border-t border-zinc-800">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+
+      <!-- Column 1: Brand -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full border-2 border-yellow-400 bg-zinc-800 flex items-center justify-center">
+            <span class="text-yellow-400 font-extrabold text-lg">V</span>
+          </div>
+          <span class="font-extrabold text-xl tracking-wider text-white">VEXA</span>
+        </div>
+        <p class="text-sm text-zinc-400 leading-relaxed max-w-sm" data-en="Vexa is a software studio building websites, online stores, business systems, and digital solutions for businesses worldwide." data-ar="فيكسا استوديو برمجيات متكامل لبناء المواقع، المتاجر الإلكترونية، وأنظمة الأعمال للشركات ورواد الأعمال.">
+          Vexa is a software studio building websites, online stores, business systems, and digital solutions for businesses worldwide.
+        </p>
+      </div>
+
+      <!-- Column 2: Pages -->
+      <div class="space-y-2 flex flex-col text-sm">
+        <h4 class="text-base font-bold text-yellow-400 mb-1" data-en="Pages" data-ar="الصفحات">Pages</h4>
+        <a href="#home" class="hover:text-yellow-400 transition" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a href="#services" class="hover:text-yellow-400 transition" data-en="Services" data-ar="خدماتنا">Services</a>
+        <a href="#portfolio" class="hover:text-yellow-400 transition" data-en="Portfolio" data-ar="أعمالنا">Portfolio</a>
+        <a href="#how-we-work" class="hover:text-yellow-400 transition" data-en="How We Work" data-ar="كيف نعمل">How We Work</a>
+        <a href="#about" class="hover:text-yellow-400 transition" data-en="About Us" data-ar="من نحن">About Us</a>
+        <a href="#contact" class="hover:text-yellow-400 transition" data-en="Contact Us" data-ar="تواصل معنا">Contact Us</a>
+      </div>
+
+      <!-- Column 3: Contact -->
+      <div class="space-y-3 text-sm">
+        <h4 class="text-base font-bold text-yellow-400 mb-1" data-en="Contact Us" data-ar="تواصل معنا">Contact Us</h4>
+        <p class="text-zinc-300">m63012860@gmail.com</p>
+        <a href="https://wa.me/+201283332160" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-yellow-400 text-zinc-950 font-bold hover:bg-yellow-500 transition" data-en="Chat on WhatsApp" data-ar="تواصل عبر واتساب">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-zinc-800 text-center text-xs text-zinc-500">
+      © 2026 Vexa Software Studio. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts (Theme + Language + WhatsApp Form) -->
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    const langToggle = document.getElementById('langToggle');
+    let currentLang = 'en';
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      langToggle.textContent = currentLang === 'en' ? 'العربية' : 'English';
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+    });
+
+    const WHATSAPP_NUMBER = "+201283332160"; // استبدلي هذا الرقم برقم الواتساب الحقيقي بكود الدولة بدون +
+
+    document.getElementById("vexaWhatsappForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const service = document.getElementById("serviceType").value;
+      const details = document.getElementById("projectDetails").value.trim();
+
+      const message =
+        `طلب مشروع جديد - Vexa\n` +
+        `------------------\n` +
+        `الاسم: ${name}\n` +
+        `رقم التواصل: ${phone}\n` +
+        `نوع الخدمة: ${service}\n` +
+        `تفاصيل المشروع:\n${details}`;
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>

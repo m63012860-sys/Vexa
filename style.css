@@ -1,0 +1,405 @@
+/* =========================================
+   1. المتغيرات اللونية المستخرجة من لوجو VEXA
+   ========================================= */
+:root {
+  /* ألوان الوضع النهاري (مستوحاة من خلفية اللوجو الرمادية الفاتحة) */
+  --bg-main: #E5E5E7;          /* رمادي فاتح ناعم مثل خلفية الشعار */
+  --bg-surface: #F2F2F4;       /* رمادي أفتح للبطاقات */
+  --bg-elevated: #FFFFFF;      /* أبيض للعناصر البارزة */
+  --text-primary: #222224;     /* رمادي فحمي داكن مثل حروف VEXA */
+  --text-secondary: #5A5A60;   /* رمادي متوسط للنصوص الفرعية */
+  --border-color: #CECED2;     /* حدود رمادية ناعمة */
+
+  /* ألوان الأصفر الذهبي من الشريط والحلقة */
+  --accent-yellow: #EAB308;    /* أصفر ذهبي أساسي */
+  --accent-gold: #D4AF37;      /* ذهبي معدني لامع */
+  --accent-hover: #CA8A04;     /* درجة أغمق عند التمرير */
+  --accent-glow: rgba(234, 179, 8, 0.25);
+
+  /* تدرج ذهبي معدني مطابق للشريط في اللوجو */
+  --gold-gradient: linear-gradient(135deg, #FDE047 0%, #EAB308 50%, #B45309 100%);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ألوان الوضع الليلي (Dark Mode) */
+html.dark {
+  --bg-main: #141416;          /* رمادي فحمي عميق */
+  --bg-surface: #1E1E22;       /* رمادي داكن للبطاقات */
+  --bg-elevated: #27272C;      /* رمادي متوسط للعناصر التفاعلية */
+  --text-primary: #F4F4F6;     /* أبيض مائل للرمادي */
+  --text-secondary: #A1A1AA;   /* رمادي فاتح للنصوص الثانوية */
+  --border-color: #323238;     /* حدود رمادية داكنة */
+  --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================
+   2. الإعدادات الأساسية
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Cairo', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* =========================================
+   3. الشريط العلوي (Navbar)
+   ========================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(229, 229, 231, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.85rem 0;
+}
+
+html.dark .navbar {
+  background-color: rgba(20, 20, 22, 0.88);
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo img {
+  height: 46px;
+  width: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--accent-gold);
+}
+
+.brand-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: var(--accent-yellow);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+/* =========================================
+   4. الأزرار الأساسية (Buttons)
+   ========================================= */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--gold-gradient);
+  color: #18181B;
+  font-weight: 800;
+  padding: 0.8rem 1.75rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(234, 179, 8, 0.4);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #27272A;
+  color: #F4F4F6;
+  font-weight: 700;
+  padding: 0.8rem 1.75rem;
+  border-radius: 12px;
+  border: 1px solid #3F3F46;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+/* =========================================
+   5. القسم الافتتاحي (Hero Section)
+   ========================================= */
+.hero {
+  padding: 5rem 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-yellow);
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 span {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  max-width: 540px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* =========================================
+   6. البطاقات والأقسام (Sections & Cards)
+   ========================================= */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-alt {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 3rem;
+}
+
+.section-header h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+}
+
+.section-header p {
+  color: var(--text-secondary);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-yellow);
+}
+
+.card-number {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(234, 179, 8, 0.15);
+  color: var(--accent-yellow);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   7. نموذج التواصل (Contact Form)
+   ========================================= */
+.contact-box {
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent-yellow);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* =========================================
+   8. الفوتر (Footer - 3 Columns)
+   ========================================= */
+.footer {
+  background-color: #18181B;
+  color: #E4E4E7;
+  padding: 4rem 0 2rem;
+  border-top: 2px solid var(--accent-yellow);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer h4 {
+  color: var(--accent-yellow);
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+  color: var(--accent-yellow);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid #27272A;
+  font-size: 0.85rem;
+  color: #A1A1AA;
+}
+
+/* =========================================
+   9. التجاوب مع الشاشات الصغيرة (Responsive)
+   ========================================= */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-links {
+    display: none;
+  }
+}
